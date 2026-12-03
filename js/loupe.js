@@ -1,3 +1,4 @@
+import { photoPath } from "./markup.mjs";
 import { $, $$, onFrame, rtl } from "./shared.js";
 
 export function setupLoupe(content) {
@@ -18,7 +19,7 @@ export function setupLoupe(content) {
       lens.style.width = lens.style.height = `${diameter}px`;
       lens.style.left = `${x}%`;
       lens.style.top = `${y}%`;
-      lens.style.backgroundImage = `url("assets/img/photo-${id}-${variant}.webp")`;
+      lens.style.backgroundImage = `url("${photoPath(content, id, variant, "webp")}")`;
       lens.style.backgroundSize = `${display.width * zoom}px ${display.height * zoom}px`;
       lens.style.backgroundPosition = `${diameter / 2 - x / 100 * display.width * zoom}px ${diameter / 2 - y / 100 * display.height * zoom}px`;
       lens.hidden = false;
@@ -73,20 +74,53 @@ export function setupLoupe(content) {
   });
 }
 
-export function setupPair() {
-  const pins = $$("[data-pin]");
-  const captions = $$("[data-pair-caption]");
-  function select(active) {
-    pins.forEach((pin, index) => {
-      pin.setAttribute("aria-pressed", String(index === active));
-      captions[index].hidden = index !== active;
+export function setupPair(portraits) {
+  const section = $("#pair");
+  const controls = $$("[data-portrait]", section);
+  const pictures = $$("[data-pair-view]", section);
+  const captions = $$("[data-pair-caption]", section);
+  const pins = $$(".pin", section);
+  const error = $("#pair-error", section);
+  let selected = 0;
+  let request = 0;
+
+  function display(index) {
+    selected = index;
+    pictures.forEach((picture, i) => { picture.hidden = i !== index; });
+    captions.forEach((caption, i) => { caption.hidden = i !== index; });
+    controls.forEach((button) => button.setAttribute("aria-pressed", String(Number(button.dataset.portrait) === index)));
+    pins.forEach((pin, i) => {
+      const [x, y] = portraits[index].pins[i];
+      pin.style.setProperty("--pin-x", x + "%");
+      pin.style.setProperty("--pin-y", y + "%");
+      pin.hidden = false;
     });
   }
-  pins.forEach((pin, index) => {
-    pin.hidden = false;
-    pin.addEventListener("click", () => select(index));
-    pin.addEventListener("focus", () => select(index));
-    pin.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") select(index); });
-  });
-  select(0);
+
+  async function select(index) {
+    const pending = ++request;
+    error.hidden = true;
+    if (index === selected) return;
+    let image = $("img", pictures[index]);
+    if (image.dataset.failed) {
+      const replacement = image.cloneNode();
+      delete replacement.dataset.failed;
+      image.replaceWith(replacement);
+      image = replacement;
+    }
+    image.loading = "eager";
+    try {
+      if (image.decode) await image.decode();
+      if (pending === request) display(index);
+    } catch {
+      if (pending === request) {
+        image.dataset.failed = "true";
+        error.hidden = false;
+      }
+    }
+  }
+
+  controls.forEach((button) => button.addEventListener("click", () => select(Number(button.dataset.portrait))));
+  display(0);
+  $(".pair-choices", section).hidden = false;
 }

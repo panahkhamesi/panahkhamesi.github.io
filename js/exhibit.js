@@ -38,6 +38,12 @@ export function setupExhibit(content, pieces) {
     $("#exhibit-catalogue").textContent = t("catalogue", { number: piece.catalogue });
     $("#exhibit-annotation").textContent = piece.annotation;
     $("#exhibit-facts").innerHTML = label(piece, t);
+    const study = $("#exhibit-study");
+    study.hidden = !piece.study;
+    if (piece.study) {
+      study.href = `study-${piece.id}.html`;
+      study.textContent = piece.study.title;
+    } else study.removeAttribute("href");
     thumbs.replaceChildren(...piece.photos.map((id, index) => {
       const button = el("button", { type: "button", innerHTML: photo(content, id, { alt: "", sizes: "54px" }) });
       button.setAttribute("aria-label", piece.angles[index]);
@@ -99,7 +105,7 @@ export function setupExhibit(content, pieces) {
       turn((event.key === "ArrowRight" ? 1 : -1) * (rtl() ? -1 : 1));
     }
     if (event.key !== "Tab") return;
-    const items = $$("button:not([hidden]), #angle-photo", dialog).filter((node) => node.getClientRects().length);
+    const items = $$("button:not([hidden]), a[href], #angle-photo", dialog).filter((node) => node.getClientRects().length);
     const boundary = event.shiftKey ? items[0] : items.at(-1);
     if (document.activeElement === boundary) {
       event.preventDefault();

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside the miniature studio | Panah Khamesi</title>
+  <meta name="description" content="A painter reaches past a portrait bust. Behind the stool, flowers fill an easel. Two more paintings rest on the tiled floor.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="study.css">
+  <script defer src="assets/vendor/openseadragon/openseadragon-6.1.1.min.js"></script>
+  <script defer src="js/study.js"></script>
+</head><body class="study-page">
+  <a class="skip" href="#main">Skip to study</a>
+  <header class="study-header"><div class="wrap"><a class="brand" href="index.html"><i aria-hidden="true"></i><strong>Panah Khamesi</strong></a>
+    <a class="return-link" href="index.html#room-at-the-easel">Back to the collection</a></div></header>
+  <main class="wrap" id="main">
+    <div class="study-heading"><p class="eyebrow">Artwork study · At the easel</p><h1>Inside the miniature studio</h1></div>
+    <section class="study-layout" aria-label="Interactive artwork study" hidden id="interactive-study">
+      <div class="plate">
+        <div class="study-stage"><img id="study-poster" alt="">
+          <div id="study-canvas" aria-label="Zoomable photograph"></div><div id="study-pins"></div></div>
+        <div class="plate-bar"><button type="button" class="overview-return" id="overview-return" hidden>The whole work</button><span id="zoom-reading" aria-label="Magnification"></span>
+          <div class="study-tools" aria-label="Image controls" role="group">
+            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="fit-view">Reset view</button>
+          </div></div>
+        <p id="study-error" role="status" hidden>Showing the photograph. <button id="retry-view" type="button">Retry zoom</button></p>
+      </div>
+      <aside class="study-notes"><div class="current-note" aria-live="polite" aria-atomic="true">
+        <h2 id="view-title"></h2><p id="view-caption"></p></div>
+        <nav class="study-index" aria-label="Study views"><button type="button" data-view="whole-work">
+          <span class="swatch-image"><img width="48" height="48" src="assets/studies/previews/at-the-easel/whole-work-120.jpg" alt=""></span><span>The whole work</span>
+          <span class="view-mark" aria-hidden="true">◎</span></button><button type="button" data-view="portrait-bust">
+          <span class="swatch-image"><img width="48" height="48" src="assets/studies/previews/at-the-easel/portrait-bust-120.jpg" alt=""></span><span>The portrait bust</span>
+          <span class="view-mark" aria-hidden="true">+</span></button><button type="button" data-view="flower-painting">
+          <span class="swatch-image"><img width="48" height="48" src="assets/studies/previews/at-the-easel/flower-painting-120.jpg" alt=""></span><span>Flowers on the easel</span>
+          <span class="view-mark" aria-hidden="true">+</span></button><button type="button" data-view="floor-canvases">
+          <span class="swatch-image"><img width="48" height="48" src="assets/studies/previews/at-the-easel/floor-canvases-120.jpg" alt=""></span><span>Beneath the stool</span>
+          <span class="view-mark" aria-hidden="true">+</span></button></nav>
+      </aside>
+    </section>
+    <div id="study-prints"><figure><img src="assets/studies/previews/at-the-easel/whole-work-960.jpg" alt="A painter beside a small bust on a stool and an easel with a flower painting" loading="lazy">
+      <figcaption><h2>The whole work</h2><p>A painter reaches past a portrait bust. Behind the stool, flowers fill an easel. Two more paintings rest on the tiled floor.</p></figcaption></figure><figure><img src="assets/studies/previews/at-the-easel/portrait-bust-960.jpg" alt="The portrait bust" loading="lazy">
+      <figcaption><h2>The portrait bust</h2><p>Light catches the ridges of the beard and the planes of the cheek. The gray surface stands out against the warm paint behind it.</p></figcaption></figure><figure><img src="assets/studies/previews/at-the-easel/flower-painting-960.jpg" alt="Flowers on the easel" loading="lazy">
+      <figcaption><h2>Flowers on the easel</h2><p>A pale vase sits beneath the clustered flower heads. From this angle, the little canvas can be seen almost to its lower edge.</p></figcaption></figure><figure><img src="assets/studies/previews/at-the-easel/floor-canvases-960.jpg" alt="Beneath the stool" loading="lazy">
+      <figcaption><h2>Beneath the stool</h2><p>A dark portrait leans against the front leg. Through the gap beneath the stool, a second canvas shows a swirl of blue sky.</p></figcaption></figure></div>
+  </main><script type="application/json" id="study-data">{"stops":[{"id":"whole-work","title":"The whole work","photo":6,"caption":"A painter reaches past a portrait bust. Behind the stool, flowers fill an easel. Two more paintings rest on the tiled floor."},{"id":"portrait-bust","title":"The portrait bust","photo":8,"pin":[0.48,0.39],"region":[0.43,0.17,0.46,0.5],"caption":"Light catches the ridges of the beard and the planes of the cheek. The gray surface stands out against the warm paint behind it."},{"id":"flower-painting","title":"Flowers on the easel","photo":6,"pin":[0.29,0.44],"region":[0.18,0.27,0.25,0.34],"caption":"A pale vase sits beneath the clustered flower heads. From this angle, the little canvas can be seen almost to its lower edge."},{"id":"floor-canvases","title":"Beneath the stool","photo":7,"pin":[0.35,0.78],"region":[0.19,0.62,0.31,0.27],"caption":"A dark portrait leans against the front leg. Through the gap beneath the stool, a second canvas shows a swirl of blue sky."}],"sources":{"6":{"width":3648,"height":4557,"alt":"A painter beside a small bust on a stool and an easel with a flower painting","tiles":"assets/studies/1795513184764-01/"},"7":{"width":3648,"height":4557,"alt":"Side view of the miniature studio with the painter reaching toward the bust","tiles":"assets/studies/1795513225970-01/"},"8":{"width":3648,"height":4557,"alt":"Close-up of the gray bust against the painted flowers on the easel","tiles":"assets/studies/1795513331403-01/"}},"previewDir":"assets/studies/previews/at-the-easel/"}</script>
+</body></html>

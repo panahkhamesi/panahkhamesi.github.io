@@ -3,8 +3,7 @@ export function extras(content, lang) {
   const t = words(content, lang);
   const f = (key, values) => escape(t(key, values));
   const translated = content.translations[lang] || {};
-  const pair = content.pair;
-  const captions = pair.hotspots.map((item, index) => ({ ...item, ...translated.hotspots?.[index] }));
+  const portraits = content.pair.map((item, index) => ({ ...item, ...translated.hotspots?.[index] }));
   const paint = (id, sizes) => photo(content, id, { lang, sizes });
   const email = content.email.trim();
   const steps = translated.commissionSteps || content.commissionSteps;
@@ -19,12 +18,15 @@ export function extras(content, lang) {
       }).join("")}</div></div></section>
     <section class="pair-section" id="pair" aria-labelledby="pair-title"><div class="wrap pair-layout">
       <div class="section-heading"><h2 id="pair-title">${f("pair")}</h2><p>${f("pairIntro")}</p>
-        <div class="pair-caption" id="pair-caption" aria-live="polite">${captions.map((item, index) => `<div data-pair-caption="${index}"><strong>${escape(item.title)}</strong><p>${escape(item.caption)}</p></div>`).join("")}</div>
+        <div class="pair-choices" role="group" aria-labelledby="pair-title" hidden>${portraits.map((item, index) =>
+          `<button class="button" type="button" data-portrait="${index}" aria-controls="pair-views pair-caption" aria-pressed="false">${escape(item.title)}</button>`).join("")}</div>
+        <div class="pair-caption" id="pair-caption" aria-live="polite" aria-atomic="true">${portraits.map((item, index) => `<div data-pair-caption="${index}"><strong>${escape(item.title)}</strong><p>${escape(item.caption)}</p></div>`).join("")}</div>
+        <p id="pair-error" role="status" hidden>${f("pairLoadError")}</p>
       </div>
-      <div class="pair-print">
-        <div class="pair-photo">${paint(pair.photo, "(min-width: 740px) 44vw, 86vw")}
-        ${captions.map((item, index) => `<button class="pin" type="button" data-pin="${index}" style="--pin-x:${escape(item.point[0])}%;--pin-y:${escape(item.point[1])}%" aria-label="${index + 1} · ${escape(item.title)}" aria-controls="pair-caption" aria-pressed="false" hidden>${index + 1}</button>`).join("")}</div>
-      </div>
+      <div class="pair-print"><div class="pair-photo" id="pair-views">
+        ${portraits.map((item, index) => `<div data-pair-view="${index}">${paint(item.photo, "(min-width: 740px) min(44vw, 34rem), 86vw")}</div>`).join("")}
+        ${portraits.map((item, index) => `<button class="pin" type="button" data-portrait="${index}" aria-label="${escape(item.title)}" aria-controls="pair-views pair-caption" aria-pressed="false" hidden>${index + 1}</button>`).join("")}
+      </div></div>
     </div></section>
     <section class="archive" id="archive" aria-labelledby="archive-title"><div class="wrap archive-layout">
       <div class="section-heading"><h2 id="archive-title">${f("archive")}</h2><p id="archive-help" hidden>${f("archiveIntro")}</p>

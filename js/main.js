@@ -1,5 +1,5 @@
 import { $, content, safeUrl, t } from "./shared.js";
-import { fingerprint, localPieces, museum } from "./markup.mjs";
+import { fingerprint, localPieces, museum, photoPath } from "./markup.mjs";
 import { setupTheme } from "./theme.js";
 import { setupHero } from "./hero.js";
 import { openDoors } from "./preloader.js";
@@ -25,7 +25,7 @@ setupHero();
 setupRooms(setupWheel(pieces));
 if (setupExhibit(content, pieces)) document.documentElement.classList.add("enhanced");
 setupLoupe(content);
-setupPair();
+setupPair(content.pair);
 setupArchive(content);
 setupTicket(content.email);
 setupCursor();
@@ -37,6 +37,6 @@ if (instagram) schema.sameAs = [instagram];
 $("#artist-schema").textContent = JSON.stringify(schema);
 if (content.siteUrl && safeUrl(content.siteUrl)) {
   for (const target of ['[property="og:image"]', '[name="twitter:image"]']) {
-    $(target).content = new URL("assets/img/social.jpg", content.siteUrl).href;
+    $(target).content = new URL(photoPath(content, pieces[0].cover, 960, "jpg"), content.siteUrl).href;
   }
 }

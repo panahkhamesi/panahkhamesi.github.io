@@ -57,10 +57,6 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--sans); }
 body:has(dialog[open]) { overflow: hidden; }
-body::before {
-  content: ""; pointer-events: none; position: fixed; z-index: 9; inset: 0; opacity: .07;
-  background: url("assets/grain.png");
-}
 .wrap { width: var(--wrap); margin-inline: auto; }
 img, picture { display: block; width: 100%; }
 img { height: auto; }
@@ -263,6 +259,8 @@ dialog::backdrop { background: var(--paper); }
 .pair-layout { align-items: center; }
 .pair-print { background: var(--paper); border: 1px solid var(--rule); width: min(100%, 34rem); margin-inline: auto; padding: .6rem; box-shadow: var(--frame-shadow); }
 .pair-photo { position: relative; }
+.pair-choices { display: flex; flex-wrap: wrap; gap: .45rem; margin-block-start: 1.15rem; }
+.pair-choices button[aria-pressed="true"] { color: var(--button-ink); background: var(--accent); }
 .pin { touch-action: manipulation; position: absolute; left: var(--pin-x); top: var(--pin-y); transform: translate(-50%,-50%); display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid var(--ink); color: var(--ink); background: var(--surface); font: 500 .85rem var(--mono); }
 .pin[aria-pressed="true"] { color: var(--button-ink); background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 2px var(--surface); }
 .pin:focus-visible { outline-color: var(--surface); }
@@ -328,3 +326,5 @@ dialog::backdrop { background: var(--paper); }
   :root:not([data-theme]) .room { --room-edge: var(--night-edge, var(--room)); }
 }
 .room::before { content: ""; position: absolute; inset: 0 0 auto; height: 2.5rem; background: linear-gradient(var(--room-edge), transparent); pointer-events: none; }
+.featured-study { display: inline-flex; align-items: center; min-height: 2.75rem; margin-inline-start: .65rem; color: var(--accent); text-underline-offset: .25em; }
+.study-link { margin: .25rem .35rem .6rem 0; }

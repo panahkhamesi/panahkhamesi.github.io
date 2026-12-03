@@ -1,10 +1,7 @@
 // Update the TODO fields here. Empty fields are hidden unless a fallback is supplied.
 window.portfolioContent = {
   artist: "Panah Khamesi",
-  brand: "Dayereh Rangi",
   nameFa: "", // TODO: Persian spelling of the artist's name
-  brandMeaning: "", // TODO: confirmed studio name meaning
-  brandFa: "", // TODO: Persian wordmark
   instagram: "", // TODO: full Instagram profile URL
   email: "", // TODO: commission and purchase email address
   location: "", // TODO: artist location
@@ -15,31 +12,84 @@ window.portfolioContent = {
   bio: "", // TODO: short artist biography
   // Draft to review: ["Tell me what you have in mind", "Discuss the piece and its details", "Confirm the commission"].
   commissionSteps: [], // TODO: add the custom-order steps in order
-  // TODO: confirm each piece's year, height in centimetres, size, materials and price.
+  // Optional room fields: year, heightCm, size, materials and price.
   pieces: [
-    { title: "The melting clock", size: "", materials: "", price: "", photos: [5, 3, 2, 4] },
-    { title: "Starry Night", size: "", materials: "", price: "", photos: [30, 31] },
-    { title: "Sunflowers", size: "", materials: "", price: "", photos: [1, 24, 22, 23] },
-    { title: "The flower crown", size: "", materials: "", price: "", photos: [22, 23] },
-    { title: "Tuxedo bust", size: "", materials: "", price: "", photos: [25], other: true }
-  ],
-  details: [
-    { photo: 4, caption: "Melting clock and painted stripes", position: "50% 38%" },
-    { photo: 24, caption: "A miniature Sunflowers canvas", position: "50% 48%" },
-    { photo: 31, caption: "Starry Night and its For Sale tag", position: "50% 2%" }
+    {
+      id: "melting-clock", title: "The melting clock", catalogue: "01",
+      photos: [4, 3, 5], cover: 4, angles: ["Front", "Three-quarter", "Detail"],
+      day: ["#e8cdd0", "#34201e", "#7a2e3a"], night: ["#332127", "#f7e7dd", "#e6aeb9"],
+      swatch: "#a45264", annotation: "Time has gone rather soft."
+    },
+    {
+      id: "starry-night", title: "Starry Night", catalogue: "02",
+      photos: [13, 14], cover: 13, angles: ["Full figure", "Painting detail"],
+      day: ["#d0dce6", "#1b293a", "#344d69"], night: ["#222c3b", "#eaf0f7", "#f1ca7d"],
+      swatch: "#6e8fb0", annotation: "One night sky, held aloft."
+    },
+    {
+      id: "sunflowers", title: "Sunflowers", catalogue: "03",
+      photos: [30, 31], cover: 30, angles: ["Full figure", "Painting detail"],
+      day: ["#ebd8ae", "#302620", "#5e4122"], night: ["#352e24", "#fff0d0", "#edc47a"],
+      swatch: "#d9a441", annotation: "Sunflowers, for a very small wall."
+    },
+    {
+      id: "flower-crown", title: "The flower crown", catalogue: "04",
+      photos: [25, 26], cover: 25, angles: ["Flower crown", "Straw hat"],
+      day: ["#d5ded2", "#243224", "#435b44"], night: ["#27342d", "#e9f4e5", "#c3d7b6"],
+      swatch: "#6f8f6a", annotation: "Tiny blossoms line the painted crown."
+    },
+    {
+      id: "at-the-easel", title: "At the easel", catalogue: "05",
+      photos: [6, 7, 8], cover: 6, angles: ["Full scene", "Side", "Bust detail"],
+      day: ["#d8d4d1", "#2a2423", "#58424b"], night: ["#312d31", "#f7edf2", "#dabdca"],
+      swatch: "#71636e", annotation: "A sculpture studio small enough to hold.",
+      study: {
+        title: "Inside the miniature studio",
+        overview: { id: "whole-work", title: "The whole work", photo: 6,
+          caption: "A painter reaches past a portrait bust. Behind the stool, flowers fill an easel. Two more paintings rest on the tiled floor." },
+        details: [
+          { id: "portrait-bust", title: "The portrait bust", photo: 8, pin: [0.48, 0.39], region: [0.43, 0.17, 0.46, 0.50],
+            caption: "Light catches the ridges of the beard and the planes of the cheek. The gray surface stands out against the warm paint behind it." },
+          { id: "flower-painting", title: "Flowers on the easel", photo: 6, pin: [0.29, 0.44], region: [0.18, 0.27, 0.25, 0.34],
+            caption: "A pale vase sits beneath the clustered flower heads. From this angle, the little canvas can be seen almost to its lower edge." },
+          { id: "floor-canvases", title: "Beneath the stool", photo: 7, pin: [0.35, 0.78], region: [0.19, 0.62, 0.31, 0.27],
+            caption: "A dark portrait leans against the front leg. Through the gap beneath the stool, a second canvas shows a swirl of blue sky." }
+        ]
+      }
+    }
   ],
   photos: {
-    1: [1025, 1280, "Front close-up of a figure in a blue sweater and burgundy overalls holding a miniature Sunflowers canvas"],
-    2: [853, 1280, "Back of the melting-clock figure showing its burgundy striped jacket, leopard-print shorts and dark round base"],
-    3: [853, 1280, "Front view of a Dalí-inspired figurine holding a melting clock, in a burgundy striped jacket and leopard-print shorts"],
-    4: [853, 1280, "Close-up of a Dalí-inspired figure with a melting clock tucked against its burgundy jacket and green waistcoat"],
-    5: [853, 1280, "Three-quarter view of the melting-clock figure in a burgundy jacket, leopard-print shorts and blue boots on a dark base"],
-    22: [1025, 1280, "Flower-crowned figure holding a Van Gogh self-portrait beside a figure in burgundy overalls holding Sunflowers"],
-    23: [1024, 1280, "Flower-crowned and sunflowers figures holding tiny paintings beside a third figurine in a striped jacket"],
-    24: [1024, 1280, "Angled detail of the miniature Sunflowers canvas held against a blue sweater and burgundy overalls"],
-    25: [853, 1280, "Small mustached bust in a dark tuxedo, white shirt and black bow tie"],
-    30: [1024, 1280, "Front view of a figure in a green sweater vest raising Starry Night and a For Sale tag above a grassy round base"],
-    31: [1025, 1280, "Angled view of a green-vested figure raising a miniature Starry Night painting with a For Sale tag"]
+    1: [3648, 4559, "Detail of a wide-brimmed hat and blue overalls on a figure holding a small picture", "1794136938077-01.jpeg"],
+    2: [3392, 4237, "Full-length figure in a dark hat and blue overalls on a round base", "1794137250696-01.jpeg"],
+    3: [3648, 5472, "Angled view of a mustached figure in patterned shorts holding a melting clock", "1794151760713-01.jpeg"],
+    4: [3648, 5472, "Full-length figure in a striped jacket and blue boots cradling a melting clock", "1794151814900-01.jpeg"],
+    5: [3648, 5472, "Close-up of the clock tucked under the figure’s arm", "1794151900592-01.jpeg"],
+    6: [3648, 4557, "A painter beside a small bust on a stool and an easel with a flower painting", "1795513184764-01.jpeg"],
+    7: [3648, 4557, "Side view of the miniature studio with the painter reaching toward the bust", "1795513225970-01.jpeg"],
+    8: [3648, 4557, "Close-up of the gray bust against the painted flowers on the easel", "1795513331403-01.jpeg"],
+    9: [3648, 4557, "Full-length view of a mustached figure lifting a framed portrait", "1795540214418-01.jpeg"],
+    10: [3648, 4557, "Close-up of the raised frame and the figure’s painted mustache", "1795540270211-01.jpeg"],
+    11: [3648, 4561, "A figure raising a frame beside a figure in a green head covering", "1795540340098-01.jpeg"],
+    12: [3648, 4557, "Seated figure in a plum dress and green head covering holding a portrait", "1795540432435-01.jpeg"],
+    13: [3485, 4354, "Full-length figure in a green vest raising a miniature Starry Night", "1795540484040-01.jpeg"],
+    14: [3648, 4557, "Close-up of the painted night sky between the figure’s raised hands", "1795540532295-01.jpeg"],
+    15: [3648, 4557, "A red-bearded figure standing beside a suitcase stacked with paintings", "1795540849007-01.jpeg"],
+    16: [2964, 3707, "Small canvases leaning against a pink suitcase at the figure’s boot", "1795540884760-01.jpeg"],
+    17: [3356, 4199, "An ear surrounded by painted flowers on a miniature easel", "1795540993758-01.jpeg"],
+    18: [3648, 4557, "Angled view of a standing figure with a cane beside a seated figure", "1795541078687-01.jpeg"],
+    19: [3239, 4047, "Front view of the pair with the seated figure’s crossed legs visible", "1795541314097-01.jpeg"],
+    20: [3456, 4316, "Portrait bust of a bearded man in an ochre hat and blue jacket", "1795541414280-01.jpeg"],
+    21: [3648, 4557, "Front view of a red-haired portrait bust with a cat curled around the shoulders", "1795547178859-01.jpeg"],
+    22: [3204, 4008, "Three-quarter view of the portrait bust and the cat’s striped tail", "1795547274976-01.jpeg"],
+    23: [3648, 4557, "A hat-wearing figure standing beside a chair and small paintings", "1795551344369-01.jpeg"],
+    24: [3532, 4413, "Two figures standing together, one wearing a tall hat", "1795551526389-01.jpeg"],
+    25: [3648, 4557, "Close-up of the flower-crowned bust with the straw-hatted bust behind it", "1795551824058-01.jpeg"],
+    26: [3377, 4219, "The straw-hatted bust in focus with the flower-crowned bust behind it", "1795551856110-01.jpeg"],
+    27: [3351, 4185, "Front view of a red-bearded portrait bust in a jacket and waistcoat", "1795551916257-01.jpeg"],
+    28: [3366, 4204, "Angled view of the red-bearded portrait bust against a dark background", "1795552152084-01.jpeg"],
+    29: [3392, 4237, "A figure in a long coat lifting a small painting above its hat", "1795552454036-01.jpeg"],
+    30: [3648, 5472, "Full-length figure in blue and burgundy holding a miniature Sunflowers", "IMG_4352.JPG"],
+    31: [3648, 5472, "Close-up of the miniature Sunflowers against a blue sweater and burgundy overalls", "IMG_4359.JPG"]
   },
   strings: {
     en: {
@@ -64,53 +114,25 @@ window.portfolioContent = {
 
 {
   const museum = window.portfolioContent;
-  const rooms = [
-    { id: "melting-clock", catalogue: "01", cover: 5, day: ["#e8cdd0", "#34201e", "#7a2e3a"], night: ["#332127", "#f7e7dd", "#e6aeb9"], swatch: "#a45264", annotation: "Time has gone rather soft.", angles: ["Three-quarter", "Front", "Back", "Detail"] },
-    { id: "starry-night", catalogue: "02", cover: 30, day: ["#d0dce6", "#1b293a", "#344d69"], night: ["#222c3b", "#eaf0f7", "#f1ca7d"], swatch: "#6e8fb0", annotation: "One night sky, held aloft.", angles: ["Front", "Side"] },
-    { id: "sunflowers", catalogue: "03", cover: 1, day: ["#ebd8ae", "#302620", "#5e4122"], night: ["#352e24", "#fff0d0", "#edc47a"], swatch: "#d9a441", annotation: "Sunflowers, for a very small wall.", angles: ["Front", "Detail", "Pair", "Group"] },
-    { id: "flower-crown", catalogue: "04", cover: 22, day: ["#d5ded2", "#243224", "#435b44"], night: ["#27342d", "#e9f4e5", "#c3d7b6"], swatch: "#6f8f6a", annotation: "A portrait in another painter’s hands.", angles: ["Pair", "Group"] },
-    { id: "tuxedo-bust", catalogue: "05", cover: 25, day: ["#d8d4d1", "#2a2423", "#58424b"], night: ["#312d31", "#f7edf2", "#dabdca"], swatch: "#71636e", annotation: "The bow tie is quite serious.", angles: ["Front"] }
-  ];
-  museum.pieces.forEach((piece, index) => Object.assign(piece, rooms[index], {
-    year: "", // TODO: year made
-    heightCm: "", // TODO: measured height in centimetres
-  }));
   museum.archive = [
-    [6, 1707, 2560, "Veiled bust, three-quarter view", "Hand-painted bust in a gray head covering, turned slightly to one side"],
-    [7, 1707, 2560, "Veiled bust with hand and yellow object", "Hand holding a small yellow object above a bust in a gray head covering"],
-    [8, 1707, 2560, "Veiled bust with hand and metal cup", "Hand holding a small metal cup above a bust in a gray head covering"],
-    [9, 1707, 2560, "Veiled bust, close-up", "Front detail of the painted face beneath a gray head covering"],
-    [10, 2050, 2560, "Hat and overalls, back", "Back of a wide-brimmed-hat figurine in blue overalls on a round base"],
-    [11, 2048, 2560, "Hat and overalls, profile", "Side view of a wide-brimmed-hat figurine in blue overalls"],
-    [12, 2048, 2560, "Hat and overalls, painted picture", "Close-up of the hat-and-overalls figurine holding a tiny picture"],
-    [13, 2049, 2560, "Hat and overalls, three-quarter view", "Hat-and-overalls figurine with a small picture against its chest"],
-    [14, 2049, 2560, "Hat and overalls, full figure", "Full-length front view of the hat-and-overalls figure on a dark base"],
-    [15, 1707, 2560, "Entwined figures", "Two entwined figures with pale flowing drapery against a dark backdrop"],
-    [16, 1707, 2560, "Entwined figures, detail", "Close-up of two entwined figures and the folds of pale drapery"],
-    [17, 2048, 2560, "Entwined figures, full view", "The two draped figures standing on a rectangular base"],
-    [18, 1145, 1374, "On the doorstep", "Seated figure and a small animal on brick-framed doorsteps"],
-    [19, 1374, 2560, "Under yellow foliage", "Painted face with closed eyes beneath dense yellow foliage"],
-    [20, 1441, 2560, "The dark suit", "Mustached standing figure in a dark suit on a round base"],
-    [21, 1707, 2560, "The straw-coloured hat", "Small mustached bust in a straw-coloured hat and green jacket"],
-    [27, 1025, 1280, "At the easel, angled view", "Miniature studio with a figure, easel, bust on a stool and framed painting"],
-    [28, 1025, 1280, "At the easel, full scene", "Wide view of a miniature studio scene on a rectangular base"],
-    [29, 1025, 1280, "A portrait in hand", "Seated figure in a green head covering holding a portrait of a mustached man in a dark hat"]
-  ].map(([photo, width, height, caption, alt]) => {
-    museum.photos[photo] = [width, height, alt];
-    return { photo, caption };
-  });
+    [1, "The picture in hand"], [2, "Hat and overalls"], [9, "A portrait held aloft"],
+    [10, "The raised frame"], [11, "Two figures with portraits"], [12, "Portrait in hand"],
+    [15, "The suitcase of paintings"], [16, "Canvases at the painter’s feet"],
+    [17, "The flower-framed ear"], [18, "The seated pair"], [19, "The seated pair, front view"],
+    [20, "The straw hat"], [21, "Portrait with a cat"], [22, "Portrait with a cat, angled view"],
+    [23, "Beside the chair"], [24, "The tall hat"], [27, "The red-bearded bust"],
+    [28, "The red-bearded bust, angled view"], [29, "Painting held overhead"]
+  ].map(([photo, caption]) => ({ photo, caption }));
   museum.loupes = [
-    { photo: 24, caption: "Sunflowers", point: [43, 58] },
-    { photo: 31, caption: "Starry Night", point: [50, 11] },
-    { photo: 22, caption: "Van Gogh self-portrait", point: [40, 40] }
+    { photo: 31, caption: "Sunflowers", point: [48, 57] },
+    { photo: 14, caption: "Starry Night", point: [50, 20] },
+    { photo: 8, caption: "The studio bust", point: [60, 42] }
   ];
-  museum.pair = {
-    photo: 22,
-    hotspots: [
-      { point: [40, 40], title: "Van Gogh self-portrait", caption: "Held by the Frida-inspired figure." },
-      { point: [58, 36], title: "Sunflowers", caption: "Held by the Van Gogh-inspired figure." }
-    ]
-  };
+  // Pin positions follow the portrait order in each photograph, in percentages.
+  museum.pair = [
+    { photo: 25, pins: [[37, 19], [73, 28]], title: "The flower crown", caption: "Individual blossoms rise above the dark braid." },
+    { photo: 26, pins: [[76, 29], [33, 34]], title: "The straw hat", caption: "A broad ochre brim frames the second portrait." }
+  ];
   Object.assign(museum.strings.en, {
     museum: "The Tiny Museum of Tiny Masters",
     heroLine: "Famous artists, small enough for a desk.",
@@ -124,7 +146,8 @@ window.portfolioContent = {
     previous: "Previous photograph", next: "Next photograph", angleCount: "{angle} · {current} / {total}",
     closer: "Look Closer", closerIntro: "A closer look at what fits on a tiny canvas.",
     zoom: "Zoom", zoomPhoto: "Magnify {title}", zoomHelp: "Move over the image, tap, or use the arrow keys.",
-    pair: "The Pair", pairIntro: "Two painters. Two paintings. One small wall label each.",
+    pairLoadError: "The photograph could not load. Select the portrait to try again.",
+    pair: "The Pair", pairIntro: "Two painted busts, seen together.",
     archive: "The Archive", archiveIntro: "Drag the top photo away.", archivePrints: "Archive prints",
     shuffle: "Shuffle the prints", archiveCount: "{current} / {total}",
     archiveAnnouncement: "{current} of {total}. {caption}",
@@ -132,10 +155,10 @@ window.portfolioContent = {
     contactPending: "The gift shop is between opening hours. Please check back for contact details.",
     admit: "Admit one", ticketTitle: "Commission enquiry", nameLabel: "Name", emailLabel: "Email",
     pieceLabel: "Which masterpiece should we shrink?", messageLabel: "Message",
-    submitTicket: "Tear off & email", ticketSubject: "Dayereh Rangi commission enquiry",
+    submitTicket: "Tear off & email", ticketSubject: "Commission enquiry for Panah Khamesi",
     ticketSent: "Your ticket is ready in your email app.",
     daylight: "Daylight", afterHours: "After hours", theme: "Gallery lighting",
-    footer: "Please do not touch (but do ask to buy).", copyright: "© 2026 Panah Khamesi · Dayereh Rangi",
+    footer: "Please do not touch (but do ask to buy).", copyright: "© 2026 Panah Khamesi",
     viewCursor: "view", dragCursor: "drag", zoomCursor: "zoom", up: "Back to entrance",
     roomArrow: "↓", folio: "Museum catalogue", handMade: "Hand-sculpted & hand-painted"
   });

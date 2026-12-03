@@ -1,0 +1,50 @@
+.study-header { border-bottom: 1px solid var(--rule); }
+.study-header .wrap, .plate-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.study-header .wrap { min-height: 4.5rem; }
+.return-link { color: var(--quiet); font-size: .94rem; text-underline-offset: .27em; }
+.study-heading { padding-block: clamp(1.5rem, 3.5vw, 3.3rem) 1.4rem; }
+.study-heading .eyebrow { color: var(--quiet); font-size: .8rem; }
+.study-heading h1 { font-size: clamp(2.4rem, 5.3vw, 5.5rem); letter-spacing: -.055em; margin-top: .55rem; }
+.study-layout { display: grid; align-items: start; gap: clamp(1.25rem, 4vw, 4rem); padding-bottom: 3rem; }
+.plate { min-width: 0; border: 1px solid var(--rule); background: var(--surface); }
+.study-stage { position: relative; isolation: isolate; overflow: hidden; height: clamp(19rem, 52svh, 36rem); background: #282623; }
+#study-poster, #study-canvas, #study-pins { position: absolute; inset: 0; width: 100%; height: 100%; }
+#study-poster { object-fit: contain; }
+#study-canvas { opacity: 0; }
+#study-canvas.painted { opacity: 1; background: #282623; }
+#study-canvas:focus-within { outline: 3px solid #fff3da; outline-offset: -4px; }
+#study-pins { pointer-events: none; overflow: hidden; }
+.study-pin { position: absolute; transform: translate(-50%,-50%); pointer-events: auto; display: grid; place-items: center;
+  width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; color: #fff8e9; background: transparent;
+  font: 1.1rem var(--mono); cursor: pointer; }
+.study-pin::before { content: ''; position: absolute; inset: .43rem; z-index: -1; border-radius: 50%; border: 1.5px solid #fff8e9; background: #34231aeb; box-shadow: 0 1px 5px #0008; }
+.study-pin:is(:focus-visible, :hover)::before { background: #742d37; inset: .28rem; }
+.plate-bar { padding: .35rem .65rem; border-top: 1px solid var(--rule); }
+#zoom-reading { color: var(--quiet); font: .9rem var(--mono); }
+.study-tools { display: flex; margin-inline-start: auto; }
+.overview-return { min-height: 2.75rem; background: transparent; padding: 0; border: 0; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; font: .9rem var(--sans); cursor: pointer; }
+.plate-bar { flex-wrap: wrap; }
+.study-tools button, #retry-view { min-width: 2.75rem; min-height: 2.75rem; border: none; background: transparent; color: var(--ink); cursor: pointer; }
+.study-tools button { font: 1.3rem var(--mono); }
+.study-tools #fit-view { padding-inline: 1rem .25rem; border-inline-start: 1px solid var(--rule); margin-inline-start: .35rem; font: .92rem var(--sans); }
+.study-tools button:hover:enabled { color: var(--accent); background: var(--paper); }
+.study-tools button:disabled { opacity: .35; cursor: default; }
+#study-error { padding: .25rem .75rem; }
+#retry-view { font: inherit; text-decoration: underline; }
+.study-notes h2, #study-prints h2 { font-size: clamp(1.75rem, 3vw, 3rem); letter-spacing: -.045em; }
+.current-note p { max-width: 39ch; color: var(--quiet); margin-block: .8rem 1.4rem; line-height: 1.6; }
+.study-index { border-top: 1px solid var(--rule); }
+.study-index button { width: 100%; display: grid; grid-template-columns: 2.9rem 1fr auto; align-items: center; gap: .8rem;
+  padding: .6rem .5rem; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--ink);
+  text-align: start; font: 500 1rem/1.2 var(--sans); cursor: pointer; }
+.study-index button[aria-pressed="true"] { box-shadow: inset 3px 0 var(--accent); background: var(--surface); }
+.study-index button:hover { background: var(--surface); }
+.swatch-image img { height: 3rem; object-fit: cover; }
+.view-mark { padding-inline: .5rem; font: 1.15rem var(--mono); color: var(--quiet); }
+#study-prints figure { display: grid; align-items: center; gap: 1.5rem; padding-block: 1.5rem; border-top: 1px solid var(--rule); }
+#study-prints img { max-height: 70svh; object-fit: contain; }
+@media (min-width: 780px) {
+  .study-layout, #study-prints figure { grid-template-columns: minmax(0, 1.9fr) minmax(16rem, 1fr); }
+  .study-stage { height: clamp(24rem, 64svh, 47rem); }
+  .study-notes { padding-top: .6rem; }
+}

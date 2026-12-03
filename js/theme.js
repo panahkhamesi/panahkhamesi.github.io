@@ -1,4 +1,4 @@
-const key = "dayereh-theme";
+const key = "panah-khamesi-theme";
 const system = matchMedia("(prefers-color-scheme: dark)");
 let choice;
 try {
