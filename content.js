@@ -145,8 +145,9 @@ window.portfolioContent = {
     exhibitPrevious: "Previous exhibit", exhibitNext: "Next exhibit", close: "Leave exhibit",
     previous: "Previous photograph", next: "Next photograph", angleCount: "{angle} · {current} / {total}",
     closer: "Look Closer", closerIntro: "A closer look at what fits on a tiny canvas.",
-    zoom: "Zoom", zoomPhoto: "Magnify {title}", zoomHelp: "Move over the image, tap, or use the arrow keys.",
+    zoomPhoto: "Magnify {title}",
     pairLoadError: "The photograph could not load. Select the portrait to try again.",
+    photoLoadError: "Photograph unavailable", retryPhoto: "Retry photograph",
     pair: "The Pair", pairIntro: "Vincent van Gogh and Frida Kahlo, seen together.",
     archive: "The Archive", archiveIntro: "Drag the top photo away.", archivePrints: "Archive prints",
     shuffle: "Shuffle the prints", archiveCount: "{current} / {total}",
@@ -159,7 +160,7 @@ window.portfolioContent = {
     ticketSent: "Your ticket is ready in your email app.",
     daylight: "Daylight", afterHours: "After hours", theme: "Gallery lighting",
     footer: "Please do not touch (but do ask to buy).", copyright: "© 2026 Panah Khamesi",
-    viewCursor: "view", dragCursor: "drag", zoomCursor: "zoom", up: "Back to entrance",
+    viewCursor: "view", dragCursor: "drag", up: "Back to entrance",
     roomArrow: "↓", folio: "Museum catalogue", handMade: "Hand-sculpted & hand-painted"
   });
 }

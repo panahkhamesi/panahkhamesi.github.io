@@ -1,4 +1,4 @@
-import { $, reduced, t } from "./shared.js";
+import { $, reduced } from "./shared.js";
 
 export function openDoors() {
   if (reduced.matches || location.hash) return;
@@ -14,11 +14,18 @@ export function openDoors() {
   const covered = $(".museum");
   const siblings = [...covered.children].filter((node) => node !== doors);
   let done = false;
-  const timeout = setTimeout(finish, 1700);
+  const reveal = setTimeout(() => {
+    if (location.hash || scrollY > 0 || document.activeElement !== document.body) return;
+    doors.hidden = false;
+    siblings.forEach((node) => { node.inert = true; });
+  }, 180);
+  const timeout = setTimeout(finish, 1100);
   function finish() {
     if (done) return;
     done = true;
+    clearTimeout(reveal);
     clearTimeout(timeout);
+    if (doors.hidden) return;
     const restore = doors.contains(document.activeElement);
     doors.classList.add("parting");
     siblings.forEach((node) => { node.inert = false; });
@@ -26,18 +33,11 @@ export function openDoors() {
     if (restore) main.focus({ preventScroll: true });
     setTimeout(() => { doors.hidden = true; }, 460);
   }
-  doors.hidden = false;
-  siblings.forEach((node) => { node.inert = true; });
   skip.addEventListener("click", finish, { once: true });
   doors.addEventListener("keydown", (event) => { if (event.key === "Escape") finish(); });
-  const loaded = () => {
-    if (done) return;
-    $("#door-progress").textContent = `${t("hang")} 100%`;
-    setTimeout(finish, 100);
-  };
-  if (image.decode) image.decode().then(loaded, finish);
+  if (image.decode) image.decode().then(finish, finish);
   else {
-    image.addEventListener("load", loaded, { once: true });
+    image.addEventListener("load", finish, { once: true });
     image.addEventListener("error", finish, { once: true });
   }
 }

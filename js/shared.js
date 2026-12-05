@@ -16,11 +16,13 @@ export function el(type, props = {}, children = []) {
 }
 export function onFrame(callback) {
   let frame = 0;
+  let latest;
   return (...args) => {
+    latest = args;
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      callback(...args);
+      callback(...latest);
     });
   };
 }

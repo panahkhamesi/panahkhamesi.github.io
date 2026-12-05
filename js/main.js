@@ -8,10 +8,12 @@ import { setupRooms } from "./rooms.js";
 import { setupExhibit } from "./exhibit.js";
 
 import { extras } from "./extras.mjs";
-import { setupLoupe, setupPair } from "./loupe.js";
+import { setupLoupe } from "./loupe.js";
+import { setupPair } from "./pair.js";
 import { setupArchive } from "./archive-pile.js";
 import { setupTicket } from "./ticket.js";
 import { setupCursor } from "./cursor.js";
+import { setupPhotoLoading } from "./photo-loading.js";
 
 const lang = content.strings.fa && new URLSearchParams(location.search).get("lang") === "fa" ? "fa" : "en";
 document.documentElement.lang = lang;
@@ -19,6 +21,7 @@ document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
 const root = $(".museum");
 if (lang !== "en" || root.dataset.version !== fingerprint(content)) root.outerHTML = museum(content, lang, extras(content, lang));
 const pieces = localPieces(content, lang);
+setupPhotoLoading(document.querySelectorAll(".museum picture img"));
 setupTheme($("#theme"), t);
 setupTheme($("#footer-theme"), t);
 setupHero();

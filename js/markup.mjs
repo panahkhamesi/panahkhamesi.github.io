@@ -126,13 +126,14 @@ export function museum(content, lang, extras = "") {
     <dialog id="exhibit" aria-labelledby="exhibit-title">
       <div class="exhibit-inner"><header class="exhibit-head"><p class="eyebrow" id="exhibit-catalogue"></p><button type="button" id="leave" class="button" autofocus>${f("close")} <span aria-hidden="true">×</span></button></header>
       <div class="exhibit-layout"><div class="viewer"><div id="angle-photo" tabindex="0" role="region" aria-label="${f("views")}" data-cursor="dragCursor"></div><div class="angle-controls">
-      <button id="angle-prev" class="button iconic" type="button" aria-label="${f("previous")}">←</button><p id="angle-status" aria-live="polite"></p><button id="angle-next" class="button iconic" type="button" aria-label="${f("next")}">→</button></div></div>
+      <button id="angle-prev" class="button iconic" type="button" aria-label="${f("previous")}">←</button><p id="angle-status" aria-live="polite"></p><button id="angle-next" class="button iconic" type="button" aria-label="${f("next")}">→</button></div>
+      <button id="angle-retry" type="button" class="button" hidden>${f("retryPhoto")}</button></div>
       <div class="exhibit-label"><h2 id="exhibit-title"></h2><p id="exhibit-annotation"></p><div id="exhibit-facts"></div><div id="angle-thumbs"></div>
       <a class="button primary study-link" id="exhibit-study" hidden></a>
       <div class="exhibit-pagination"><button class="button" id="exhibit-prev" type="button">${f("exhibitPrevious")}</button><button class="button" id="exhibit-next" type="button">${f("exhibitNext")}</button></div>
       </div></div></div>
     </dialog>
     <nav class="wheel" id="wheel" aria-label="${f("roomMap")}" hidden><div class="wheel-dial"><svg viewBox="0 0 100 100" aria-label="${f("roomMap")}"></svg><span id="wheel-number" aria-hidden="true"></span></div><p id="wheel-status"></p></nav>
-    <div id="doors" hidden><div class="door door-start"></div><div class="door door-end"></div><div class="door-copy"><p class="eyebrow">${escape(name)}</p><p id="door-progress" aria-live="polite">${f("hang")} 00%</p><button id="door-skip" class="button" type="button">${f("skipDoors")}</button></div></div>
+    <div id="doors" hidden><div class="door door-start"></div><div class="door door-end"></div><div class="door-copy"><p class="eyebrow">${escape(name)}</p><p>${f("hang")}</p><button id="door-skip" class="button" type="button">${f("skipDoors")}</button></div></div>
   </div>`;
 }

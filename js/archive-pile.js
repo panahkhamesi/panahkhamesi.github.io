@@ -1,5 +1,6 @@
 import { $, language, onFrame, pad, reduced, rtl, swipe, t } from "./shared.js";
 import { photo } from "./markup.mjs";
+import { watchPhoto } from "./photo-loading.js";
 
 export function setupArchive(content) {
   const pile = $(".archive-pile");
@@ -17,7 +18,7 @@ export function setupArchive(content) {
   function render(announceChange = true) {
     const item = order[index];
     top.innerHTML = photo(content, item.photo, { eager: true, lang: language(), sizes: "(min-width: 740px) 350px, 70vw" });
-    $("img", top).fetchPriority = "low";
+    watchPhoto($("img", top));
     top.style.setProperty("--angle", `${(Math.random() * 5 - 2.5).toFixed(1)}deg`);
     const values = { current: pad(index + 1), total: pad(order.length), caption: item.caption };
     $("#print-caption").textContent = item.caption;

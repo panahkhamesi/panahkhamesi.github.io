@@ -8,15 +8,14 @@ export function extras(content, lang) {
   const email = content.email.trim();
   const steps = translated.commissionSteps || content.commissionSteps;
   return `<section class="closer" id="closer" aria-labelledby="closer-title">
-      <div class="wrap extras-layout"><div class="section-heading"><h2 id="closer-title">${f("closer")}</h2><p>${escape(translated.process || content.process || t("closerIntro"))}</p>
-      <p class="interaction-help" hidden id="loupe-help">${f("zoomHelp")}</p></div>
-      <div class="loupe-row">${content.loupes.map((item, index) => {
+      <div class="wrap extras-layout"><div class="section-heading"><h2 id="closer-title">${f("closer")}</h2><p>${escape(translated.process || content.process || t("closerIntro"))}</p></div>
+      <div class="detail-photos">${content.loupes.map((item, index) => {
         const caption = translated.loupes?.[index] || item.caption;
         const captionHtml = item.study
           ? `<a href="study-${escape(item.study.work)}.html#${escape(item.study.view)}">${escape(caption)} <span aria-hidden="true">↗</span></a>`
           : escape(caption);
-        return `<figure class="loupe"><div class="loupe-stage">${paint(item.photo, "(min-width: 740px) 30vw, 72vw")}
-          <button class="loupe-button" type="button" data-loupe="${index}" aria-label="${f("zoomPhoto", { title: caption })}" aria-describedby="loupe-help" aria-pressed="false" data-cursor="zoomCursor" hidden><span aria-hidden="true">+</span></button>
+        return `<figure><div class="detail-stage">${paint(item.photo, "(min-width: 740px) 30vw, 72vw")}
+          <button type="button" class="loupe-button" data-loupe="${index}" aria-label="${f("zoomPhoto", { title: caption })}" aria-pressed="false" hidden></button>
           <div class="lens" aria-hidden="true" hidden></div></div><figcaption>${captionHtml}</figcaption></figure>`;
       }).join("")}</div></div></section>
     <section class="pair-section" id="pair" aria-labelledby="pair-title"><div class="wrap pair-layout">

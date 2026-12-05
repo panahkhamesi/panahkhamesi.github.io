@@ -9,22 +9,43 @@ export function setupExhibit(content, pieces) {
   const leave = $("#leave");
   const prev = $("#angle-prev");
   const next = $("#angle-next");
-  let current = 0, angle = 0, opener, warm;
+  const retry = $("#angle-retry");
+  const status = $("#angle-status");
+  let current = 0, angle = 0, opener, request = 0;
   const wrap = (value, length) => (value + length) % length;
-  function preload() {
-    const following = pieces[wrap(current + 1, pieces.length)].photos[0];
-    const resource = photo(content, following, { eager: true, sizes: "(min-width: 740px) 46vw, 89vw" });
-    warm = el("div", { innerHTML: resource });
-    const image = $("img", warm);
-    image.fetchPriority = "low";
-    image.decode?.().catch(() => {});
-  }
-  function showAngle() {
+  async function showAngle() {
+    const pending = ++request;
     const piece = pieces[current];
-    frame.innerHTML = photo(content, piece.photos[angle], { eager: true, lang: language(), sizes: "(min-width: 740px) 46vw, 89vw" });
-    $("#angle-status").textContent = t("angleCount", { angle: piece.angles[angle], current: angle + 1, total: piece.photos.length });
+    const caption = t("angleCount", { angle: piece.angles[angle], current: angle + 1, total: piece.photos.length });
+    const wrapper = el("div", { innerHTML: photo(content, piece.photos[angle], { eager: true, lang: language(), sizes: "(min-width: 740px) 46vw, 89vw" }) });
+    const image = $("img", wrapper);
+    if (document.activeElement === retry) frame.focus({ preventScroll: true });
+    retry.hidden = true;
+    frame.setAttribute("aria-busy", "true");
     prev.hidden = next.hidden = piece.photos.length === 1;
     [...thumbs.children].forEach((button, index) => button.setAttribute("aria-pressed", String(index === angle)));
+    try {
+      await image.decode();
+      if (pending !== request) return;
+      const previous = frame.lastElementChild;
+      const picture = image.parentElement;
+      frame.replaceChildren(picture);
+      status.textContent = caption;
+      if (previous && !reduced.matches) {
+        previous.setAttribute("aria-hidden", "true");
+        previous.classList.add("outgoing-angle");
+        frame.prepend(previous);
+        const fade = previous.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: "forwards" });
+        fade.onfinish = () => previous.remove();
+      }
+    } catch {
+      if (pending !== request) return;
+      frame.replaceChildren(image.parentElement);
+      status.textContent = caption + " · " + t("photoLoadError");
+      retry.hidden = false;
+    } finally {
+      if (pending === request) frame.removeAttribute("aria-busy");
+    }
   }
   const turn = (step) => {
     angle = wrap(angle + step, pieces[current].photos.length);
@@ -33,6 +54,8 @@ export function setupExhibit(content, pieces) {
   function showPiece(index) {
     current = index;
     angle = 0;
+    frame.replaceChildren();
+    status.textContent = "";
     const piece = pieces[current];
     $("#exhibit-title").textContent = piece.title;
     $("#exhibit-catalogue").textContent = t("catalogue", { number: piece.catalogue });
@@ -54,25 +77,19 @@ export function setupExhibit(content, pieces) {
     showAngle();
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
-    leave.focus({ preventScroll: true });
-    if (window.requestIdleCallback) requestIdleCallback(preload, { timeout: 850 });
-    else setTimeout(preload, 165);
+    if (!dialog.contains(document.activeElement)) leave.focus({ preventScroll: true });
   }
-  const transition = (fn) => {
-    if (!reduced.matches && document.startViewTransition) document.startViewTransition(fn);
-    else fn();
-  };
   function sync() {
     const index = pieces.findIndex((piece) => location.hash === `#exhibit-${piece.id}`);
     if (index >= 0) {
-      if (!dialog.open || current !== index) transition(() => showPiece(index));
+      if (!dialog.open || current !== index) showPiece(index);
     } else if (dialog.open) {
-      transition(() => {
-        dialog.close();
-        frame.replaceChildren();
-        opener?.focus({ preventScroll: true });
-        opener = undefined;
-      });
+      ++request;
+      dialog.close();
+      frame.replaceChildren();
+      frame.removeAttribute("aria-busy");
+      opener?.focus({ preventScroll: true });
+      opener = undefined;
     }
   }
   function open(index, replace = false) {
@@ -113,6 +130,7 @@ export function setupExhibit(content, pieces) {
     }
   });
   prev.addEventListener("click", () => turn(-1));
+  retry.addEventListener("click", showAngle);
   next.addEventListener("click", () => turn(1));
   $("#exhibit-prev").addEventListener("click", () => open(wrap(current - 1, pieces.length), true));
   $("#exhibit-next").addEventListener("click", () => open(wrap(current + 1, pieces.length), true));

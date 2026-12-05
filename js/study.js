@@ -12,6 +12,7 @@ function setupStudy() {
   const get = (id) => document.getElementById(id);
   const links = [...document.querySelectorAll("[data-view]")];
   const canvas = get("study-canvas");
+  const stage = canvas.parentElement;
   const poster = get("study-poster");
   const pins = get("study-pins");
   const error = get("study-error");
@@ -71,11 +72,13 @@ function setupStudy() {
 
   function openPhoto() {
     removeViewer();
+    stage.setAttribute("aria-busy", "true");
     error.hidden = true;
     const source = sources[current.photo];
     activePhoto = current.photo;
     function failed() {
       removeViewer();
+      stage.removeAttribute("aria-busy");
       activePhoto = undefined;
       error.hidden = false;
     }
@@ -94,6 +97,7 @@ function setupStudy() {
       instance.addOnceHandler("tile-drawn", () => {
         if (viewer !== instance) return;
         ready = true;
+        stage.removeAttribute("aria-busy");
         canvas.classList.add("painted");
         updateControls();
         positionPins();
