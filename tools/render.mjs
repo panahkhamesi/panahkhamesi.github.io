@@ -1,4 +1,5 @@
 import { studyPage } from "./study-page.mjs";
+import { webAnalytics } from "./web-analytics.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
 import { museum, escape, photoPath } from "../js/markup.mjs";
@@ -40,5 +41,5 @@ async function render() {
   const cover = photoPath(content, content.pieces[0].cover, 960, "jpg");
   const head = oldHead.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*"/g, `$1${escape(url(cover))}"`)
     .replace(/(<script id="artist-schema" type="application\/ld\+json">)[\s\S]*?(<\/script>)/, (_, start, end) => start + JSON.stringify(person).replace(/</g, "\\u003c") + end);
-  await writeFile(new URL("index.html", root), `${head}</head>\n<body>\n${museum(content, "en", extras(content, "en"))}\n</body>\n</html>\n`);
+  await writeFile(new URL("index.html", root), `${head}</head>\n<body>\n${museum(content, "en", extras(content, "en"))}\n${webAnalytics}\n</body>\n</html>\n`);
 }
