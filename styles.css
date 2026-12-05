@@ -272,6 +272,7 @@ dialog::backdrop { background: var(--paper); }
 .archive-layout { align-items: center; }
 .archive-tools { margin-block-start: 1rem; }
 #print-caption { font: 500 1.25rem var(--display); }
+.archive-note { max-width: 36ch; margin-block-start: .4rem; color: var(--quiet); font: italic 1rem/1.45 var(--display); }
 #print-status { margin-block: .35rem .65rem; color: var(--quiet); }
 .archive-buttons { display: flex; flex-wrap: wrap; gap: .45rem; }
 .archive-pile { display: grid; place-items: center; min-height: 21rem; padding-block: 1.2rem; }

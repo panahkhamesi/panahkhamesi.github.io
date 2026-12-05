@@ -12,9 +12,12 @@ export function extras(content, lang) {
       <p class="interaction-help" hidden id="loupe-help">${f("zoomHelp")}</p></div>
       <div class="loupe-row">${content.loupes.map((item, index) => {
         const caption = translated.loupes?.[index] || item.caption;
+        const captionHtml = item.study
+          ? `<a href="study-${escape(item.study.work)}.html#${escape(item.study.view)}">${escape(caption)} <span aria-hidden="true">↗</span></a>`
+          : escape(caption);
         return `<figure class="loupe"><div class="loupe-stage">${paint(item.photo, "(min-width: 740px) 30vw, 72vw")}
           <button class="loupe-button" type="button" data-loupe="${index}" aria-label="${f("zoomPhoto", { title: caption })}" aria-describedby="loupe-help" aria-pressed="false" data-cursor="zoomCursor" hidden><span aria-hidden="true">+</span></button>
-          <div class="lens" aria-hidden="true" hidden></div></div><figcaption>${escape(caption)}</figcaption></figure>`;
+          <div class="lens" aria-hidden="true" hidden></div></div><figcaption>${captionHtml}</figcaption></figure>`;
       }).join("")}</div></div></section>
     <section class="pair-section" id="pair" aria-labelledby="pair-title"><div class="wrap pair-layout">
       <div class="section-heading"><h2 id="pair-title">${f("pair")}</h2><p>${f("pairIntro")}</p>
@@ -30,12 +33,15 @@ export function extras(content, lang) {
     </div></section>
     <section class="archive" id="archive" aria-labelledby="archive-title"><div class="wrap archive-layout">
       <div class="section-heading"><h2 id="archive-title">${f("archive")}</h2><p id="archive-help" hidden>${f("archiveIntro")}</p>
-      <div class="archive-tools" hidden><p id="print-caption"></p><p id="print-status" class="eyebrow"></p><span id="archive-announcement" class="sr-only" aria-live="polite"></span>
+      <div class="archive-tools" hidden><p id="print-caption"></p><p class="archive-note" id="print-note" hidden></p><p id="print-status" class="eyebrow"></p><span id="archive-announcement" class="sr-only" aria-live="polite"></span>
       <div class="archive-buttons"><button class="button iconic" id="print-prev" type="button" aria-label="${f("previous")}">←</button>
       <button class="button iconic" id="print-next" type="button" aria-label="${f("next")}">→</button>
       <button class="button" id="print-shuffle" type="button">${f("shuffle")}</button></div></div></div>
       <div class="archive-pile" role="region" aria-label="${f("archivePrints")}" aria-describedby="archive-help" tabindex="0" data-cursor="dragCursor" hidden><div class="print-table"><figure class="print" id="top-print"></figure></div></div>
-      <ol class="archive-static" aria-label="${f("archivePrints")}">${content.archive.map((item, index) => `<li><figure>${paint(item.photo, "(min-width: 740px) 230px, 44vw")}<figcaption>${escape(translated.archive?.[index] || item.caption)}</figcaption></figure></li>`).join("")}</ol>
+      <ol class="archive-static" aria-label="${f("archivePrints")}">${content.archive.map((item, index) => {
+        const note = translated.archiveNotes?.[index] || item.note;
+        return `<li><figure>${paint(item.photo, "(min-width: 740px) 230px, 44vw")}<figcaption>${escape(translated.archive?.[index] || item.caption)}${note ? `<p class="archive-note">${escape(note)}</p>` : ""}</figcaption></figure></li>`;
+      }).join("")}</ol>
     </div></section>
     <section class="gift" id="contact" aria-labelledby="gift-title"><div class="wrap gift-layout">
       <div class="section-heading"><h2 id="gift-title">${f("gift")}</h2><p>${f("giftIntro")}</p>

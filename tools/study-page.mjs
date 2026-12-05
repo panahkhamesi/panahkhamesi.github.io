@@ -63,7 +63,7 @@ export function studyPage(content, piece) {
           <span class="view-mark" aria-hidden="true">${i ? "+" : "◎"}</span></button>`).join("")}</nav>
       </aside>
     </section>
-    <div id="study-prints">${stops.map((stop) => `<figure><img src="${preview(stop, 960)}" alt="${escape(stop.region ? stop.title : sources[stop.photo].alt)}" loading="lazy">
+    <div id="study-prints">${stops.map((stop) => `<figure id="${escape(stop.id)}"><img src="${preview(stop, 960)}" alt="${escape(stop.region ? stop.title : sources[stop.photo].alt)}" loading="lazy">
       <figcaption><h2>${escape(stop.title)}</h2><p>${escape(stop.caption)}</p></figcaption></figure>`).join("")}</div>
   </main><script type="application/json" id="study-data">${config}</script>
 </body></html>\n`;

@@ -18,31 +18,31 @@ window.portfolioContent = {
       id: "melting-clock", title: "The melting clock", catalogue: "01",
       photos: [4, 3, 5], cover: 4, angles: ["Front", "Three-quarter", "Detail"],
       day: ["#e8cdd0", "#34201e", "#7a2e3a"], night: ["#332127", "#f7e7dd", "#e6aeb9"],
-      swatch: "#a45264", annotation: "Time has gone rather soft."
+      swatch: "#a45264", annotation: "Any clock that finds its way into his hands begins to melt. :)"
     },
     {
       id: "starry-night", title: "Starry Night", catalogue: "02",
       photos: [13, 14], cover: 13, angles: ["Full figure", "Painting detail"],
       day: ["#d0dce6", "#1b293a", "#344d69"], night: ["#222c3b", "#eaf0f7", "#f1ca7d"],
-      swatch: "#6e8fb0", annotation: "One night sky, held aloft."
+      swatch: "#6e8fb0", annotation: "He lifts The Starry Night above his head, waiting to see delight and wonder reflected in your eyes…"
     },
     {
       id: "sunflowers", title: "Sunflowers", catalogue: "03",
       photos: [30, 31], cover: 30, angles: ["Full figure", "Painting detail"],
       day: ["#ebd8ae", "#302620", "#5e4122"], night: ["#352e24", "#fff0d0", "#edc47a"],
-      swatch: "#d9a441", annotation: "Sunflowers, for a very small wall."
+      swatch: "#d9a441", annotation: "Some paintings are more than works of art; they are pieces of the artist's soul."
     },
     {
       id: "flower-crown", title: "The flower crown", catalogue: "04",
       photos: [25, 26], cover: 25, angles: ["Flower crown", "Straw hat"],
       day: ["#d5ded2", "#243224", "#435b44"], night: ["#27342d", "#e9f4e5", "#c3d7b6"],
-      swatch: "#6f8f6a", annotation: "Tiny blossoms line the painted crown."
+      swatch: "#6f8f6a", annotation: "Two different worlds, brought together by one shared passion: a boundless love for painting."
     },
     {
       id: "at-the-easel", title: "At the easel", catalogue: "05",
       photos: [6, 7, 8], cover: 6, angles: ["Full scene", "Side", "Bust detail"],
       day: ["#d8d4d1", "#2a2423", "#58424b"], night: ["#312d31", "#f7edf2", "#dabdca"],
-      swatch: "#71636e", annotation: "A sculpture studio small enough to hold.",
+      swatch: "#71636e", annotation: "I imagined myself watching Vincent van Gogh in his studio, as he quietly sculpted a bust of himself…",
       study: {
         title: "Inside the miniature studio",
         overview: { id: "whole-work", title: "The whole work", photo: 6,
@@ -82,7 +82,7 @@ window.portfolioContent = {
     21: [3648, 4557, "Front view of a red-haired portrait bust with a cat curled around the shoulders", "1795547178859-01.jpeg"],
     22: [3204, 4008, "Three-quarter view of the portrait bust and the cat’s striped tail", "1795547274976-01.jpeg"],
     23: [3648, 4557, "A hat-wearing figure standing beside a chair and small paintings", "1795551344369-01.jpeg"],
-    24: [3532, 4413, "Two figures standing together, one wearing a tall hat", "1795551526389-01.jpeg"],
+    24: [3532, 4413, "A red-bearded figure in a tall hat and patterned coat holding a small portrait", "1795551526389-01.jpeg"],
     25: [3648, 4557, "Close-up of the flower-crowned bust with the straw-hatted bust behind it", "1795551824058-01.jpeg"],
     26: [3377, 4219, "The straw-hatted bust in focus with the flower-crowned bust behind it", "1795551856110-01.jpeg"],
     27: [3351, 4185, "Front view of a red-bearded portrait bust in a jacket and waistcoat", "1795551916257-01.jpeg"],
@@ -117,20 +117,20 @@ window.portfolioContent = {
   museum.archive = [
     [1, "The picture in hand"], [2, "Hat and overalls"], [9, "A portrait held aloft"],
     [10, "The raised frame"], [11, "Two figures with portraits"], [12, "Portrait in hand"],
-    [15, "The suitcase of paintings"], [16, "Canvases at the painter’s feet"],
-    [17, "The flower-framed ear"], [18, "The seated pair"], [19, "The seated pair, front view"],
+    [15, "The suitcase of paintings", "An artist always has something to show, even if the whole world passes them by without a glance."], [16, "Canvases at the painter’s feet"],
+    [17, "The flower-framed ear", "For those who truly listen when others need to be heard."], [18, "The seated pair"], [19, "The seated pair, front view"],
     [20, "The straw hat"], [21, "Portrait with a cat"], [22, "Portrait with a cat, angled view"],
-    [23, "Beside the chair"], [24, "The tall hat"], [27, "The red-bearded bust"],
-    [28, "The red-bearded bust, angled view"], [29, "Painting held overhead"]
-  ].map(([photo, caption]) => ({ photo, caption }));
+    [23, "Beside the chair", "It seems he is still searching for a place to share fragments of his world…"], [24, "The tall hat", "This time, it seems the Mad Hatter himself has styled Vincent van Gogh."], [27, "The red-bearded bust", "Inspired by the image of Vincent van Gogh, yet free from the constraints of likeness."],
+    [28, "The red-bearded bust, angled view"], [29, "Painting held overhead", "Some dreams are so vast that they can only be held above our heads."]
+  ].map(([photo, caption, note]) => ({ photo, caption, note }));
   museum.loupes = [
     { photo: 31, caption: "Sunflowers", point: [48, 57] },
     { photo: 14, caption: "Starry Night", point: [50, 20] },
-    { photo: 8, caption: "The studio bust", point: [60, 42] }
+    { photo: 8, caption: "The studio bust", point: [60, 42], study: { work: "at-the-easel", view: "portrait-bust" } }
   ];
   // Pin positions follow the portrait order in each photograph, in percentages.
   museum.pair = [
-    { photo: 25, pins: [[37, 19], [73, 28]], title: "The flower crown", caption: "Individual blossoms rise above the dark braid." },
+    { photo: 25, pins: [[37, 19], [73, 28]], title: "The flower crown", caption: "Frida — a woman whose pain could never diminish the power of her presence." },
     { photo: 26, pins: [[76, 29], [33, 34]], title: "The straw hat", caption: "A broad ochre brim frames the second portrait." }
   ];
   Object.assign(museum.strings.en, {
@@ -147,7 +147,7 @@ window.portfolioContent = {
     closer: "Look Closer", closerIntro: "A closer look at what fits on a tiny canvas.",
     zoom: "Zoom", zoomPhoto: "Magnify {title}", zoomHelp: "Move over the image, tap, or use the arrow keys.",
     pairLoadError: "The photograph could not load. Select the portrait to try again.",
-    pair: "The Pair", pairIntro: "Two painted busts, seen together.",
+    pair: "The Pair", pairIntro: "Vincent van Gogh and Frida Kahlo, seen together.",
     archive: "The Archive", archiveIntro: "Drag the top photo away.", archivePrints: "Archive prints",
     shuffle: "Shuffle the prints", archiveCount: "{current} / {total}",
     archiveAnnouncement: "{current} of {total}. {caption}",

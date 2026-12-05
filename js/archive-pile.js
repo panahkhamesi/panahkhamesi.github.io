@@ -6,7 +6,10 @@ export function setupArchive(content) {
   const top = $("#top-print");
   const table = $(".print-table");
   const translated = content.translations[language()] || {};
-  const items = content.archive.map((item, index) => ({ ...item, caption: translated.archive?.[index] || item.caption }));
+  const items = content.archive.map((item, index) => ({
+    ...item, caption: translated.archive?.[index] || item.caption, note: translated.archiveNotes?.[index] || item.note
+  }));
+  const note = $("#print-note");
   let order = items.slice();
   let index = 0;
   const visual = $("#print-status");
@@ -18,8 +21,10 @@ export function setupArchive(content) {
     top.style.setProperty("--angle", `${(Math.random() * 5 - 2.5).toFixed(1)}deg`);
     const values = { current: pad(index + 1), total: pad(order.length), caption: item.caption };
     $("#print-caption").textContent = item.caption;
+    note.textContent = item.note || "";
+    note.hidden = !item.note;
     visual.textContent = t("archiveCount", values);
-    if (announceChange) announce.textContent = t("archiveAnnouncement", values);
+    if (announceChange) announce.textContent = [t("archiveAnnouncement", values), item.note].filter(Boolean).join(" ");
   }
   let dragging = false;
   const reset = () => {
