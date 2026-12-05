@@ -203,6 +203,7 @@ figcaption { font: .76rem/1.42 var(--mono); }
 .footer-row, .footer-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .85rem 1.35rem; align-items: center; }
 .footer p { font-family: var(--display); font-size: 1.25rem; }
 .footer small, .footer a { font-size: .8rem; color: var(--quiet); }
+.visit-notice { padding-block: .75rem; color: var(--quiet); }
 .wheel { position: fixed; z-index: 5; inset-inline-end: clamp(.55rem, 2vw, 1.5rem); inset-block-end: .65rem; display: grid; justify-items: center; padding: .25rem; background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 4px 14px #21150f30; border-radius: 4rem; }
 .wheel-dial { width: clamp(4.4rem, 8vw, 5.3rem); position: relative; }
 .wheel svg { width: 100%; display: block; transform: rotate(var(--turn, 0deg)); transition: transform .36s ease; }

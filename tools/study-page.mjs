@@ -1,5 +1,5 @@
 import { escape } from "../js/markup.mjs";
-import { webAnalytics } from "./web-analytics.mjs";
+import { visitLog, webAnalytics } from "./web-analytics.mjs";
 
 export function studyPage(content, piece) {
   const { study } = piece;
@@ -67,6 +67,7 @@ export function studyPage(content, piece) {
     <div id="study-prints">${stops.map((stop) => `<figure id="${escape(stop.id)}"><img src="${preview(stop, 960)}" alt="${escape(stop.region ? stop.title : sources[stop.photo].alt)}" loading="lazy">
       <figcaption><h2>${escape(stop.title)}</h2><p>${escape(stop.caption)}</p></figcaption></figure>`).join("")}</div>
   </main><script type="application/json" id="study-data">${config}</script>
+${visitLog(`/study-${piece.id}.html`)}
 ${webAnalytics}
 </body></html>\n`;
 }

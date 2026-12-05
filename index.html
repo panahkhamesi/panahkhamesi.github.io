@@ -295,6 +295,14 @@
     <nav class="wheel" id="wheel" aria-label="Room map" hidden><div class="wheel-dial"><svg viewBox="0 0 100 100" aria-label="Room map"></svg><span id="wheel-number" aria-hidden="true"></span></div><p id="wheel-status"></p></nav>
     <div id="doors" hidden><div class="door door-start"></div><div class="door door-end"></div><div class="door-copy"><p class="eyebrow">Panah Khamesi</p><p>Hanging the exhibits</p><button id="door-skip" class="button" type="button">Skip the doors</button></div></div>
   </div>
+<p class="wrap visit-notice"><small>This portfolio keeps a private log of the connecting IP address, page and time for seven days.</small></p>
+<script type="module">
+  if (location.origin === "https://panahkhamesi.github.io") {
+    fetch("https://portfolio-visits.eagelrobin.workers.dev/visit/gallery", {
+      method: "POST", credentials: "omit", referrerPolicy: "no-referrer", keepalive: true
+    }).catch(() => {});
+  }
+</script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"73124dfe16c94d35a520cd0c01d693f0"}'></script>
 </body>
 </html>
