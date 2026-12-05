@@ -145,7 +145,7 @@ window.portfolioContent = {
     exhibitPrevious: "Previous exhibit", exhibitNext: "Next exhibit", close: "Leave exhibit",
     previous: "Previous photograph", next: "Next photograph", angleCount: "{angle} · {current} / {total}",
     closer: "Look Closer", closerIntro: "A closer look at what fits on a tiny canvas.",
-    zoomPhoto: "Magnify {title}",
+    zoomPhoto: "Magnify {title}", touchZoomHelp: "Hold a photo, then slide to explore.",
     pairLoadError: "The photograph could not load. Select the portrait to try again.",
     photoLoadError: "Photograph unavailable", retryPhoto: "Retry photograph",
     pair: "The Pair", pairIntro: "Vincent van Gogh and Frida Kahlo, seen together.",

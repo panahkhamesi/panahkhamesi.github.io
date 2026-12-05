@@ -282,13 +282,17 @@ dialog::backdrop { background: var(--paper); }
 .detail-photos { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
 .detail-photos > figure { min-width: 0; }
 .detail-stage { position: relative; isolation: isolate; overflow: hidden; background: var(--surface); }
-.loupe-button { touch-action: manipulation; position: absolute; inset: 0; width: 100%; background: none; border: 0; color: var(--ink); }
+.loupe-button { touch-action: manipulation; -webkit-touch-callout: none; user-select: none; position: absolute; inset: 0; width: 100%; background: none; border: 0; color: var(--ink); }
 .loupe-button:focus-visible { outline: 3px solid var(--surface); outline-offset: -4px; }
 @media (hover: hover) and (pointer: fine) {
   .loupe-button:hover[aria-pressed="true"] { cursor: none; }
 }
 .lens { position: absolute; transform: translate(-50%,-50%); z-index: 1; border: 3px solid var(--surface); box-shadow: 0 0 0 1px #21150f, 0 8px 15px #21150f66; border-radius: 50%; pointer-events: none; background-repeat: no-repeat; }
 .detail-photos figcaption { margin-block-start: .55rem; }
+#touch-zoom-help { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  #touch-zoom-help { display: block; margin-block-start: .55rem; font-size: .85rem; }
+}
 .pair-section { background: var(--surface); }
 .pair-layout { align-items: center; }
 .pair-print { background: var(--paper); border: 1px solid var(--rule); width: min(100%, 34rem); margin-inline: auto; padding: .6rem; box-shadow: var(--frame-shadow); }

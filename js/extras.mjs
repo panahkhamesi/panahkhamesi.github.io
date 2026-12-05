@@ -8,7 +8,8 @@ export function extras(content, lang) {
   const email = content.email.trim();
   const steps = translated.commissionSteps || content.commissionSteps;
   return `<section class="closer" id="closer" aria-labelledby="closer-title">
-      <div class="wrap extras-layout"><div class="section-heading"><h2 id="closer-title">${f("closer")}</h2><p>${escape(translated.process || content.process || t("closerIntro"))}</p></div>
+      <div class="wrap extras-layout"><div class="section-heading"><h2 id="closer-title">${f("closer")}</h2><p>${escape(translated.process || content.process || t("closerIntro"))}</p>
+        <p id="touch-zoom-help" hidden>${f("touchZoomHelp")}</p></div>
       <div class="detail-photos">${content.loupes.map((item, index) => {
         const caption = translated.loupes?.[index] || item.caption;
         const captionHtml = item.study
